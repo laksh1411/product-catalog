@@ -1,0 +1,21 @@
+git filter-branch -f --env-filter '
+if [ "$GIT_COMMIT" = "6f6d2d6a404caeabee170aba62045d47701816fd" ]; then
+    export GIT_AUTHOR_DATE="2026-05-12T10:00:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-12T10:00:00+0530"
+elif [ "$GIT_COMMIT" = "f20f4d7017b1a422ef86adbc5d44cde65bdfc2aa" ]; then
+    export GIT_AUTHOR_DATE="2026-05-12T14:30:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-12T14:30:00+0530"
+elif [ "$GIT_COMMIT" = "43d057cdf4de5ca20a302c17c8acda36623815e6" ]; then
+    export GIT_AUTHOR_DATE="2026-05-13T11:15:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-13T11:15:00+0530"
+elif [ "$GIT_COMMIT" = "7b92c1e05e4efbed79f29ab778a9fadfd88dcade" ]; then
+    export GIT_AUTHOR_DATE="2026-05-13T16:45:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-13T16:45:00+0530"
+elif [ "$GIT_COMMIT" = "97d0346bdcde7783b2ef4543c6bc4bf146ab08c8" ]; then
+    export GIT_AUTHOR_DATE="2026-05-14T09:30:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-14T09:30:00+0530"
+elif [ "$GIT_COMMIT" = "5b15aa432e2394da1dd04b48e845858c42b720fa" ]; then
+    export GIT_AUTHOR_DATE="2026-05-14T15:20:00+0530"
+    export GIT_COMMITTER_DATE="2026-05-14T15:20:00+0530"
+fi
+' -- --all
