@@ -2,13 +2,22 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const client = require('prom-client');
 
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
 
 const app = express();
 
-// ─── Middleware ───────────────────────────────────────────────────────────────
+// Prometheus Metrics
+client.collectDefaultMetrics();
+
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', client.register.contentType);
+  res.end(await client.register.metrics());
+});
+
+// Middleware
 app.use(
   cors({
     origin: [
@@ -20,24 +29,27 @@ app.use(
 );
 app.use(express.json());
 
-// ─── Routes ───────────────────────────────────────────────────────────────────
+// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 
 // Health check
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
-// ─── Database + Server ────────────────────────────────────────────────────────
+// Database + Server
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/productcatalog';
+const MONGO_URI =
+  process.env.MONGO_URI || 'mongodb://localhost:27017/productcatalog';
 
 mongoose
   .connect(MONGO_URI)
   .then(() => {
-    console.log('✅  MongoDB connected');
-    app.listen(PORT, () => console.log(`🚀  Server running on port ${PORT}`));
+    console.log('✅ MongoDB connected');
+    app.listen(PORT, () =>
+      console.log(`🚀 Server running on port ${PORT}`)
+    );
   })
   .catch((err) => {
-    console.error('❌  MongoDB connection error:', err.message);
+    console.error('❌ MongoDB connection error:', err.message);
     process.exit(1);
   });
